@@ -320,7 +320,7 @@ test('script identification distinguishes embedded markers, headers and edited o
   await page.locator('#detect-source').fill('-- RealObfuscator [legacy] | https://github.com/linkoro57/RealObfuscator\nreturn 1');
   await page.locator('#detect-run').click();
   await expect(page.locator('#detect-status')).toHaveAttribute('data-result', 'not_recognized');
-  await page.locator('#detect-source').fill('-- ForktObf [current] | https://github.com/HamZyy4/ForktObf\\nreturn 1');
+  await page.locator('#detect-source').fill('-- ForktObf [current] | https://github.com/HamZyy4/ForktObf\nreturn 1');
   await page.locator('#detect-run').click();
   await expect(page.locator('#detect-status')).toHaveAttribute('data-result', 'header_only');
   await page.locator('#detect-file').setInputFiles({name:'found.luau',mimeType:'text/plain',buffer:Buffer.from('return 1')});

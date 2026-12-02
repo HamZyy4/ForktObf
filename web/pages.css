@@ -321,10 +321,23 @@ main { min-height: 50vh; }
 .global-header, .playground-shell, .feature-icon, .site-button, .button {
   transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
 }
-.global-header .site-brand .brand-light { color: #bda8f4; }
-.footer-base strong, .page-footer strong { color: #c8b5ff; font-weight: 650; }
-.page-obfuscate .page-heading { position: relative; }
-.page-obfuscate .page-heading .eyebrow { color: #bca7f1; }
+.global-header .site-brand .brand-light {
+  color: var(--accent);
+}
+
+.footer-base strong,
+.page-footer strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.page-obfuscate .page-heading {
+  position: relative;
+}
+
+.page-obfuscate .page-heading .eyebrow {
+  color: var(--accent);
+}
 .page-obfuscate .page-heading h1 { letter-spacing: -.045em; }
 @media (prefers-reduced-motion: reduce) {
   .global-header, .playground-shell, .feature-icon, .site-button, .button { transition: none; }
@@ -335,3 +348,77 @@ main { min-height: 50vh; }
 
 .site-brand .brand-wordmark { display: inline-flex; flex-direction: column; line-height: 1.05; }
 .site-brand .brand-credit { margin-top: 4px; color: var(--muted); font-size: 9px; font-weight: 550; letter-spacing: .08em; }
+/* WCAG AA contrast corrections */
+:root {
+  --muted: #595365;
+  --accent: #633596;
+  --accent-hover: #512879;
+}
+
+:root[data-theme="dark"] {
+  --muted: #c0c9dc;
+  --accent: #c4adff;
+  --accent-hover: #d5c5ff;
+}
+
+/* Branding */
+.global-header .site-brand .brand-light {
+  color: var(--accent);
+}
+
+.site-brand .brand-credit {
+  color: var(--muted);
+}
+
+.on-hero .site-brand .brand-credit {
+  color: #f0e8ff;
+}
+
+/* Navigation and text */
+.global-header .site-nav > a {
+  color: var(--muted);
+}
+
+.on-hero .site-nav > a {
+  color: #f0e8ff;
+}
+
+.page-obfuscate .page-heading .eyebrow {
+  color: var(--accent);
+}
+
+/* Footer */
+.footer-base strong,
+.page-footer strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.global-footer,
+.site-footer {
+  color: var(--ink);
+}
+
+.global-footer a,
+.site-footer nav a {
+  color: var(--muted);
+}
+
+/* Purple buttons */
+.site-button.purple,
+.global-header .site-nav > a.nav-cta {
+  background: #633596;
+  color: #fff;
+}
+
+:root[data-theme="dark"] .site-button.purple,
+:root[data-theme="dark"] .global-header .site-nav > a.nav-cta {
+  background: #c4adff;
+  color: #211632;
+}
+
+/* Hero CTA */
+.global-header.on-hero .site-nav > a.nav-cta {
+  background: #fff;
+  color: #38205c;
+}
