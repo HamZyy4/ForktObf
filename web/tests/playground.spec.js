@@ -14,6 +14,11 @@ test('real WASM engine, exact seed, stats and download across every preset', asy
   const external = [], errors = [];
   page.on('request', request => { if (!request.url().startsWith('http://127.0.0.1:4173')) external.push(request.url()); });
   page.on('pageerror', error => errors.push(error.message));
+  await expect(page.locator('#runtime')).toHaveValue('roblox');
+  await page.locator('#runtime').selectOption('luau');
+  await expect(page.locator('#target-status')).toContainText('Luau target');
+  await page.locator('#runtime').selectOption('roblox');
+  await expect(page.locator('#target-status')).toContainText('Roblox target');
   await page.locator('#source').fill("local function f(x)return x+17,'hello' end;print(f(2))");
   await page.locator('#seed').fill('18446744073709551615');
   let vmOutput;
@@ -313,6 +318,9 @@ test('script identification distinguishes embedded markers, headers and edited o
   await page.locator('#detect-run').click();
   await expect(page.locator('#detect-status')).toHaveAttribute('data-result', 'modified_watermark');
   await page.locator('#detect-source').fill('-- RealObfuscator [legacy] | https://github.com/linkoro57/RealObfuscator\nreturn 1');
+  await page.locator('#detect-run').click();
+  await expect(page.locator('#detect-status')).toHaveAttribute('data-result', 'not_recognized');
+  await page.locator('#detect-source').fill('-- ForktObf [current] | https://github.com/HamZyy4/ForktObf\\nreturn 1');
   await page.locator('#detect-run').click();
   await expect(page.locator('#detect-status')).toHaveAttribute('data-result', 'header_only');
   await page.locator('#detect-file').setInputFiles({name:'found.luau',mimeType:'text/plain',buffer:Buffer.from('return 1')});

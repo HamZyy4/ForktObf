@@ -1,11 +1,11 @@
 <section class="page-heading site-container"><p class="eyebrow">YOUR WORKSPACE</p><h1>Obfuscate your script.</h1><p>Choose your settings. Transform your code. Keep everything local.</p></section>  <div class="playground-shell">
   <header class="header">
-    <div class="brand"><img src="./icon.svg" alt="" width="38" height="38"><div><h2>ForktObf <span>Playground</span></h2><p>Your code. Your settings. In your browser.</p></div></div>
+    <div class="brand"><img src="./icon.svg" alt="" width="38" height="38"><div><h2>ForktObf <span>Playground</span></h2><p>Developed by @sukitovone · Your code stays local.</p></div></div>
     <nav aria-label="Links and actions"><a class="button quiet" href="https://github.com/HamZyy4/ForktObf" target="_blank" rel="noreferrer">GitHub ↗</a><a class="button quiet docs-link" href="./docs.html" target="_blank" rel="noreferrer">Documentation ↗</a><button id="open-detector" class="button" type="button">Identify a script</button><button id="obfuscate" class="button primary" type="submit" form="configuration" disabled><span aria-hidden="true">▷</span> Obfuscate</button><button id="cancel" class="button danger" hidden>Cancel</button></nav>
   </header>
     <form id="configuration" class="toolbar">
       <div class="field preset-field"><label for="preset">Preset</label><select id="preset"><option value="lightweight">Lightweight</option><option value="rename">Rename</option><option value="native">Native</option><option value="vm">Virtual machine</option><option value="compatible">Compatible</option><option value="hardened">Hardened (strict)</option></select></div>
-      <div class="field runtime-field"><label for="runtime">Target</label><input id="runtime" value="Luau / Roblox" readonly></div>
+      <div class="field runtime-field"><label for="runtime">Target</label><select id="runtime" aria-describedby="runtime-help"><option value="roblox" selected>Roblox</option><option value="luau">Luau</option></select><span id="runtime-help" class="sr-only">Roblox is the default target. Both choices use the Luau-compatible engine.</span></div>
       <div class="field seed-field"><label for="seed">Seed <span class="muted">optional</span></label><div class="input-group"><input id="seed" inputmode="numeric" pattern="[0-9]*" placeholder="Random" autocomplete="off" aria-describedby="seed-help"><button id="random-seed" class="button icon-button" type="button" aria-label="Generate a seed">↻</button></div></div>
       <label class="format-control"><input id="pretty" type="checkbox"><span>Pretty output</span></label>
       <button id="open-options" class="button" type="button"><span aria-hidden="true">⚙</span> Advanced settings <span id="option-count" class="count" hidden></span></button>
@@ -30,7 +30,7 @@
         <div class="report-content"><div id="notice" class="notice" role="status" aria-live="polite">Load or paste a script to get started.</div><div id="error" class="error" role="alert" hidden></div><div id="warnings" class="warnings" hidden></div><dl id="summary" class="summary" hidden></dl><details id="stats-details" hidden><summary>All statistics</summary><dl id="stats" class="stats"></dl></details><button id="download-report" class="text-button report-download" hidden>Download JSON report</button><div class="privacy"><h3>Your code stays here</h3><p>The Rust engine runs in your browser. No source is sent to a server and no scripts are executed.</p><p>Obfuscation increases analysis effort; it does not keep client-side secrets confidential.</p></div></div>
       </aside>
     </div>
-    <footer class="page-footer"><span>ForktObf · Rust + WebAssembly</span><span>.lua and .luau files · Luau runtime · 1 MiB maximum</span><span><a href="./LICENSE">GPL-3.0-only</a> · <a href="./NOTICE.md">Attribution notices</a></span></footer>
+    <footer class="page-footer"><span>ForktObf · Rust + WebAssembly</span><span id="target-status">Roblox target · Luau engine · 1 MiB maximum</span><span>Developer <strong>@sukitovone</strong> · <a href="./LICENSE">GPL-3.0-only</a></span></footer>
   </div>
   <dialog id="options-dialog" aria-labelledby="options-heading">
     <form method="dialog" class="dialog-header"><div><h2 id="options-heading">Advanced settings</h2><p>Settings override the selected preset.</p></div><button class="button icon-button" aria-label="Close settings">✕</button></form>

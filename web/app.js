@@ -111,6 +111,15 @@ function updateOptionsCount() {
 }
 renderOptions($('options-fields')); setOptions($('preset').value);
 $('preset').addEventListener('change', () => { setOptions($('preset').value); $('pretty').checked = false; $('preset-description').textContent = descriptions[$('preset').value]; updateOptionsCount(); invalidate(); });
+const runtime = $('runtime');
+const targetStatus = $('target-status');
+function updateTarget() {
+  targetStatus.textContent = `${runtime.value === 'roblox' ? 'Roblox' : 'Luau'} target · Luau engine · 1 MiB maximum`;
+  runtime.dataset.target = runtime.value;
+}
+runtime.value = 'roblox';
+updateTarget();
+runtime.addEventListener('change', updateTarget);
 $('options-fields').addEventListener('input', event => { if (event.target.id === 'option-virtualize') syncDependencies(); updateOptionsCount(); invalidate(); });
 $('reset-options').addEventListener('click', () => { setOptions($('preset').value); $('pretty').checked = false; updateOptionsCount(); invalidate(); });
 $('open-options').addEventListener('click', () => $('options-dialog').showModal());

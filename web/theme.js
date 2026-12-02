@@ -3,7 +3,7 @@
   const key = 'forktobf-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
   const valid = value => ['light', 'dark', 'system'].includes(value);
-  let choice = 'system';
+  let choice = 'dark';
   try { const saved = localStorage.getItem(key); if (valid(saved)) choice = saved; } catch { /* Storage can be unavailable. */ }
   function apply() {
     document.documentElement.dataset.theme = choice === 'system' ? (system.matches ? 'dark' : 'light') : choice;

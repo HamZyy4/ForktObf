@@ -7,7 +7,7 @@ const results = {
   matching_watermark: ['ForktObf watermark recognized', 'The embedded watermark matches this script after comment and formatting normalization. It is public and can be forged; this does not authenticate its author or origin.'],
   modified_watermark: ['ForktObf watermark found — content does not match', 'An embedded marker was recognized, but the script does not match its recorded content. It may have been edited or the marker copied.'],
   header_only: ['ForktObf header found', 'Only the visible attribution header was recognized. This can be an older output or a copied header; the origin is unverified.'],
-  not_recognized: ['No recognized ForktObf marker', 'This does not exclude an older output or a script whose watermark was removed or transformed.'],
+  not_recognized: ['No recognized ForktObf marker', 'No current ForktObf marker was found. A watermark can be removed or transformed, so this check cannot prove a script was not produced by ForktObf.'],
 };
 function stop() {
   clearTimeout(timeout);

@@ -5,7 +5,7 @@ use crate::{
 };
 use darklua_core::nodes::{Block, Expression, Statement};
 
-const MAGIC: &[u8] = b"ROBFWM\x01";
+const MAGIC: &[u8] = b"FORKTOBF\x01";
 const PACKET_BYTES: usize = MAGIC.len() + 8 + 4;
 pub const MAX_DETECTION_BYTES: usize = 8 * 1024 * 1024;
 
@@ -136,14 +136,10 @@ fn detect_inner(source: &str) -> Result<WatermarkDetection, ObfuscationError> {
         .take_while(|token| matches!(token.kind, Kind::Comment | Kind::Directive))
         .any(|token| {
             token.kind == Kind::Comment
-                && ((token.text.starts_with("-- ForktObf [")
-                    && token
-                        .text
-                        .ends_with("] | https://github.com/HamZyy4/ForktObf"))
-                    || (token.text.starts_with("-- RealObfuscator [")
-                        && token
-                            .text
-                            .ends_with("] | https://github.com/linkoro57/RealObfuscator")))
+                && token.text.starts_with("-- ForktObf [")
+                && token
+                    .text
+                    .ends_with("] | https://github.com/HamZyy4/ForktObf")
         });
     let mut block = syntax::parse(source)?;
     let mut marks = Vec::new();
@@ -229,14 +225,32 @@ mod tests {
             )
             .unwrap()
             .status(),
-            "header_only"
+            "not_recognized"
         );
         assert_eq!(
             detect_watermark(
-                "return '-- RealObfuscator [x] | https://github.com/linkoro57/RealObfuscator'"
+                "-- ForktObf [current] | https://github.com/HamZyy4/ForktObf\nreturn 1"
             )
             .unwrap()
             .status(),
+            "header_only"
+        );
+        let body = syntax::parse("return 17").unwrap();
+        let mut legacy_packet = b"ROBFWM\x01".to_vec();
+        legacy_packet.extend_from_slice(&fingerprint(&body).to_le_bytes());
+        legacy_packet.extend_from_slice(&checksum(&legacy_packet).to_le_bytes());
+        let legacy_hidden: String = legacy_packet
+            .into_iter()
+            .flat_map(|byte| {
+                (0..8)
+                    .rev()
+                    .map(move |bit| if byte & (1 << bit) == 0 { ' ' } else { '\t' })
+            })
+            .collect();
+        assert_eq!(
+            detect_watermark(&format!("do local _=[=[{legacy_hidden}]=]end;\nreturn 17"))
+                .unwrap()
+                .status(),
             "not_recognized"
         );
         assert!(detect_watermark("local =").is_err());

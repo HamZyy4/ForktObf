@@ -1,6 +1,6 @@
 const repository = 'https://github.com/HamZyy4/ForktObf';
 export const pages = [
-  { file: 'index', source: 'home', title: 'Lua & Luau Obfuscation', description: 'Transform your Lua and Luau scripts locally with ForktObf.', label: 'Home' },
+  { file: 'index', source: 'home', title: 'Lua & Luau Obfuscation', description: 'Transform Lua and Luau scripts locally with ForktObf by @sukitovone.', label: 'Home' },
   { file: 'features', title: 'Features', description: 'Explore virtualization, code transformation and ForktObf presets.', label: 'Features' },
   { file: 'obfuscate', title: 'Obfuscator', description: 'Obfuscate Lua and Luau in your browser. No account or upload required.', label: 'Obfuscator', script: 'app' },
   { file: 'identify', title: 'Script identification', description: 'Check ForktObf attribution markers locally.', label: 'Identify a script', script: 'detector' },
@@ -9,7 +9,7 @@ export const pages = [
   { file: 'support', title: 'Support', description: 'Troubleshoot ForktObf and prepare a useful bug report.', label: 'Support' },
   { file: 'legal', title: 'Privacy & license', description: 'Local processing, theme preferences, licensing and attribution.', label: 'Privacy & license' },
 ];
-const brand = `<a class="site-brand" href="./index.html" aria-label="ForktObf home"><img src="./icon.svg" alt="" width="36" height="36"><span>Real<span class="brand-light">Obfuscator</span></span></a>`;
+const brand = `<a class="site-brand" href="./index.html" aria-label="ForktObf home"><img src="./icon.svg" alt="" width="36" height="36"><span class="brand-wordmark">Forkt<span class="brand-light">Obf</span><small class="brand-credit">by @sukitovone</small></span></a>`;
 function link(page, active) {
   return `<a href="./${page.file}.html"${page.file === active ? ' aria-current="page"' : ''}>${page.label}</a>`;
 }
@@ -47,7 +47,7 @@ export function renderPage(page, content) {
   </header>
   <main id="main" tabindex="-1">${content}</main>
   ${page.file !== 'obfuscate' ? `<section class="bottom-cta site-container" aria-labelledby="cta-heading"><div><p class="eyebrow">YOUR NEXT BUILD STARTS HERE</p><h2 id="cta-heading">A new shape for your next script.</h2><p>Free, open source, and running on your device.</p></div><a class="site-button purple" href="./obfuscate.html">Open obfuscator</a></section>` : ''}
-  <footer class="global-footer"><div class="site-container footer-grid"><div>${brand}<p>Lua &amp; Luau obfuscation.<br>On your terms.</p><a href="${repository}" target="_blank" rel="noreferrer">View the source on GitHub</a></div><div><h2>Product</h2>${['index', 'features', 'obfuscate', 'identify'].map(file => link(pages.find(p => p.file === file), page.file)).join('')}</div><div><h2>Resources</h2>${['docs', 'faq', 'support'].map(file => link(pages.find(p => p.file === file), page.file)).join('')}<a href="${repository}/releases" target="_blank" rel="noreferrer">Releases</a></div><div><h2>Project</h2>${link(pages.find(p => p.file === 'legal'), page.file)}<a href="./LICENSE">GNU GPL v3</a><a href="./NOTICE.md">Attribution notices</a></div></div><div class="footer-base site-container"><span>ForktObf · Open source under GPL-3.0-only</span><span>Built with Rust &amp; WebAssembly</span></div></footer>
+  <footer class="global-footer"><div class="site-container footer-grid"><div>${brand}<p>Lua &amp; Luau obfuscation.<br>On your terms.</p><a href="${repository}" target="_blank" rel="noreferrer">View the source on GitHub</a></div><div><h2>Product</h2>${['index', 'features', 'obfuscate', 'identify'].map(file => link(pages.find(p => p.file === file), page.file)).join('')}</div><div><h2>Resources</h2>${['docs', 'faq', 'support'].map(file => link(pages.find(p => p.file === file), page.file)).join('')}<a href="${repository}/releases" target="_blank" rel="noreferrer">Releases</a></div><div><h2>Project</h2>${link(pages.find(p => p.file === 'legal'), page.file)}<a href="./LICENSE">GNU GPL v3</a><a href="./NOTICE.md">Attribution notices</a></div></div><div class="footer-base site-container"><span>ForktObf · Open source under GPL-3.0-only</span><span>Developed by <strong>@sukitovone</strong> · Rust &amp; WebAssembly</span></div></footer>
   <noscript><p class="callout site-container">Navigation and documentation work without JavaScript. Interactive tools and theme selection require JavaScript; the tools also require WebAssembly.</p></noscript>
 </body>
 </html>`;

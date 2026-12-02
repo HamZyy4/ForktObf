@@ -220,3 +220,118 @@ main { min-height: 50vh; }
   .theme-picker { order: 0; }
   .footer-grid { gap: 28px 20px; }
 }
+
+
+/* ForktObf visual system: deep charcoal surfaces with restrained violet gradients. */
+:root[data-theme="dark"] {
+  --bg: #090b12;
+  --surface: #111521;
+  --ink: #eef0fa;
+  --muted: #9ba4ba;
+  --border: #293044;
+  --soft: #191f30;
+  --accent: #b59aff;
+  --accent-hover: #c8b4ff;
+  --accent-soft: #28213d;
+  --focus: #c5adff;
+  --page-alt: #0e1320;
+  --code-bg: #0b1020;
+  --on-accent: #151021;
+  --hero-start: #17132b;
+  --hero-end: #30204b;
+  --danger: #ffaaa9;
+  --danger-soft: #321e2b;
+  --error-bg: #321e2b;
+  --error-border: #704050;
+}
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(109, 72, 170, .19), transparent 34rem),
+    radial-gradient(ellipse at 92% 24%, rgba(48, 75, 135, .13), transparent 32rem),
+    linear-gradient(180deg, #090b12 0%, #0d111b 52%, #090c14 100%);
+  color: var(--ink);
+}
+:root[data-theme="dark"] .global-header {
+  background: rgba(12, 15, 25, .82);
+  border-color: rgba(166, 145, 220, .16);
+  backdrop-filter: blur(22px);
+}
+:root[data-theme="dark"] .global-header.on-hero {
+  background: rgba(15, 13, 29, .78);
+}
+:root[data-theme="dark"] .hero-shell {
+  background:
+    radial-gradient(ellipse at 80% 18%, rgba(157, 112, 224, .25), transparent 35%),
+    linear-gradient(135deg, #151225 0%, #201a38 52%, #111827 100%);
+}
+:root[data-theme="dark"] .feature-section,
+:root[data-theme="dark"] .global-footer {
+  background: linear-gradient(180deg, rgba(16, 20, 32, .92), rgba(10, 14, 23, .98));
+}
+:root[data-theme="dark"] .playground-shell,
+:root[data-theme="dark"] .support-form-panel,
+:root[data-theme="dark"] .inline-detector {
+  background: rgba(16, 21, 34, .88);
+  border-color: rgba(159, 145, 204, .2);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .32), 0 0 0 1px rgba(174, 146, 235, .035) inset;
+}
+:root[data-theme="dark"] .site-button.purple,
+:root[data-theme="dark"] .global-header .site-nav > a.nav-cta {
+  background: linear-gradient(135deg, #b89cff, #8c78df);
+  color: #171126;
+  box-shadow: 0 8px 24px rgba(141, 111, 216, .2);
+}
+:root[data-theme="dark"] .site-button.purple:hover,
+:root[data-theme="dark"] .global-header .site-nav > a.nav-cta:hover {
+  filter: brightness(1.08);
+}
+:root[data-theme="dark"] .theme-picker select,
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea {
+  color-scheme: dark;
+}
+:root[data-theme="dark"] .support-form-panel textarea,
+:root[data-theme="dark"] .inline-detector #detect-source {
+  background: var(--code-bg);
+  color: var(--ink);
+}
+:root[data-theme="dark"] .code-preview,
+:root[data-theme="dark"] .preview-output {
+  background: #111626;
+}
+:root[data-theme="dark"] .preview-caption,
+:root[data-theme="dark"] .preview-top {
+  background: #171d2c;
+  color: var(--muted);
+}
+:root[data-theme="dark"] .transform-label {
+  background: linear-gradient(90deg, #28203d, #1c2234);
+}
+:root[data-theme="dark"] .feature-icon {
+  background: linear-gradient(145deg, #2a2142, #192236);
+  border-color: #39304f;
+}
+:root[data-theme="dark"] .bottom-cta {
+  border-color: rgba(159, 145, 204, .2);
+}
+:root[data-theme="dark"] .site-brand img {
+  filter: drop-shadow(0 5px 14px rgba(147, 111, 220, .2));
+}
+.global-header, .playground-shell, .feature-icon, .site-button, .button {
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.global-header .site-brand .brand-light { color: #bda8f4; }
+.footer-base strong, .page-footer strong { color: #c8b5ff; font-weight: 650; }
+.page-obfuscate .page-heading { position: relative; }
+.page-obfuscate .page-heading .eyebrow { color: #bca7f1; }
+.page-obfuscate .page-heading h1 { letter-spacing: -.045em; }
+@media (prefers-reduced-motion: reduce) {
+  .global-header, .playground-shell, .feature-icon, .site-button, .button { transition: none; }
+}
+
+.site-brand .brand-wordmark { display: inline-flex; flex-direction: column; line-height: 1.05; }
+.site-brand .brand-credit { margin-top: 4px; color: var(--muted); font-size: 9px; font-weight: 550; letter-spacing: .08em; }
+
+.site-brand .brand-wordmark { display: inline-flex; flex-direction: column; line-height: 1.05; }
+.site-brand .brand-credit { margin-top: 4px; color: var(--muted); font-size: 9px; font-weight: 550; letter-spacing: .08em; }

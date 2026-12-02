@@ -6,6 +6,9 @@ const routes = ['index', 'features', 'obfuscate', 'identify', 'docs', 'faq', 'su
 test('themes persist across real page navigation and System follows the device', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.getByLabel('Color theme')).toHaveValue('dark');
+  await page.getByLabel('Color theme').selectOption('light');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.getByLabel('Color theme').selectOption('dark');
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Documentation', exact: true }).click();
