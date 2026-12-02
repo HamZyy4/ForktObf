@@ -11,10 +11,8 @@ use std::{
 struct Workspace(PathBuf);
 impl Workspace {
     fn new() -> Self {
-        let root = std::env::temp_dir().join(format!(
-            "forktobf-literal-programs-{}",
-            std::process::id()
-        ));
+        let root =
+            std::env::temp_dir().join(format!("forktobf-literal-programs-{}", std::process::id()));
         fs::create_dir(&root).unwrap();
         Self(root)
     }

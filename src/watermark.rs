@@ -137,9 +137,13 @@ fn detect_inner(source: &str) -> Result<WatermarkDetection, ObfuscationError> {
         .any(|token| {
             token.kind == Kind::Comment
                 && ((token.text.starts_with("-- ForktObf [")
-                    && token.text.ends_with("] | https://github.com/HamZyy4/ForktObf"))
+                    && token
+                        .text
+                        .ends_with("] | https://github.com/HamZyy4/ForktObf"))
                     || (token.text.starts_with("-- RealObfuscator [")
-                        && token.text.ends_with("] | https://github.com/linkoro57/RealObfuscator")))
+                        && token
+                            .text
+                            .ends_with("] | https://github.com/linkoro57/RealObfuscator")))
         });
     let mut block = syntax::parse(source)?;
     let mut marks = Vec::new();
