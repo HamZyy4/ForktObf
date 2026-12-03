@@ -63,7 +63,7 @@ nav{flex-wrap:wrap}
 }
 :root[data-theme="dark"] .line-numbers {
   background: #0e1421;
-  color: #6f7d99;
+  color: #7483a0;
   border-color: #263149;
 }
 :root[data-theme="dark"] textarea,
